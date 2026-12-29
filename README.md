@@ -37,3 +37,12 @@ The repo includes a `render.yaml` and a `Dockerfile` for one-click deploys.
 docker build -t blog-app .
 docker run -e SECRET_KEY=$(python -c "import secrets; print(secrets.token_hex(32))") -p 8000:8000 blog-app
 ```
+
+## Outputs (verified local run, 2026-12-29)
+Ran with FastAPI TestClient + SQLite, demo user only:
+```text
+POST /api/v1/auth/register -> 201 {"id": 1, "username": "demo_user", "email": "demo@example.com"}
+POST /api/v1/auth/login -> 200 (JWT returned)
+POST /api/v1/posts -> 201 {"id": 1, "title": "My First Post", "content": "Hello from the Blog Post Project demo run.", "author_id": 1, "author": {"id": 1, "username": "demo_user"}}
+GET /api/v1/posts -> 200 [ { "id": 1, "title": "My First Post", ... } ]
+```
